@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Wand2 } from 'lucide-react';
+import { Badge } from '../ui/badge';
 
 export function ScriptwritingCoPilot() {
   const [niche, setNiche] = useState('');
@@ -38,16 +39,16 @@ export function ScriptwritingCoPilot() {
   };
 
   return (
-    <Card className="flex flex-col h-full bg-gradient-to-br from-card to-secondary/20 p-[1px]">
-        <div className='bg-card rounded-xl h-full flex flex-col'>
+    <Card className="flex flex-col h-full border-2 border-primary/20 relative overflow-hidden">
+        <Badge variant="outline" className="absolute top-4 right-4 border-primary/50 text-primary">✨ AI Powered</Badge>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Wand2 className="text-primary" />
+        <CardTitle className="flex items-center gap-3 text-2xl font-semibold tracking-wider">
+          <Wand2 className="text-primary size-7" />
           <span>AI Scriptwriting Co-Pilot</span>
         </CardTitle>
         <CardDescription>Generate scroll-stopping hooks for your content niche.</CardDescription>
       </CardHeader>
-      <CardContent className="flex-grow flex flex-col gap-4">
+      <CardContent className="flex-grow flex flex-col gap-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <Label htmlFor="niche">Your Niche</Label>
@@ -66,7 +67,7 @@ export function ScriptwritingCoPilot() {
         </form>
         
         {(isLoading || result) && (
-          <ScrollArea className="flex-grow h-64 mt-4 rounded-md border p-4 bg-background/50">
+          <ScrollArea className="flex-grow h-64 mt-4 rounded-lg border p-4 bg-background/50">
             {isLoading ? (
               <div className="space-y-3">
                 <Skeleton className="h-5 w-2/5" />
@@ -78,12 +79,11 @@ export function ScriptwritingCoPilot() {
                 <Skeleton className="h-4 w-3/5" />
               </div>
             ) : (
-              <pre className="whitespace-pre-wrap text-sm text-foreground font-body">{result}</pre>
+              <pre className="whitespace-pre-wrap text-base leading-relaxed font-body">{result}</pre>
             )}
           </ScrollArea>
         )}
       </CardContent>
-      </div>
     </Card>
   );
 }

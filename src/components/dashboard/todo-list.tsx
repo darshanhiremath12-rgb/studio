@@ -61,7 +61,7 @@ export function TodoList() {
   return (
     <Card className="flex flex-col h-full">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-2xl font-semibold tracking-wider">
           <ListTodo className="text-primary" />
           <span>Today's To-Do List</span>
         </CardTitle>
@@ -76,7 +76,7 @@ export function TodoList() {
           />
           <Button type="submit">Add</Button>
         </form>
-        <ScrollArea className="flex-grow h-40 rounded-md border bg-background/50">
+        <ScrollArea className="flex-grow h-40 rounded-lg border bg-background/50">
           <div className="p-2 space-y-2">
             <AnimatePresence>
               {todos.length > 0 ? (
@@ -88,7 +88,7 @@ export function TodoList() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.2 }}
-                    className="group flex items-center justify-between p-2 bg-secondary/50 rounded-md"
+                    className="group flex items-center justify-between p-3 bg-muted/50 rounded-lg"
                   >
                     <div className="flex items-center gap-3 flex-1">
                         <Checkbox
@@ -98,12 +98,12 @@ export function TodoList() {
                         />
                         <label
                             htmlFor={`todo-${todo.id}`}
-                            className={`text-sm flex-1 ${todo.completed ? 'text-muted-foreground line-through' : 'text-secondary-foreground'}`}
+                            className={`text-base flex-1 ${todo.completed ? 'text-muted-foreground line-through' : 'text-secondary-foreground'}`}
                         >
                             {todo.text}
                         </label>
                     </div>
-                    <Button variant="ghost" size="icon" className="size-7 opacity-0 group-hover:opacity-100 shrink-0" onClick={() => removeTodo(todo.id)}>
+                    <Button variant="ghost" size="icon" className="size-8 opacity-0 group-hover:opacity-100 shrink-0" onClick={() => removeTodo(todo.id)}>
                       <Trash2 className="size-4" />
                       <span className="sr-only">Delete item</span>
                     </Button>

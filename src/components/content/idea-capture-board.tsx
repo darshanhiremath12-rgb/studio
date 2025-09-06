@@ -37,7 +37,7 @@ export function IdeaCaptureBoard() {
   return (
     <Card className="flex flex-col h-full">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-2xl font-semibold tracking-wider">
           <Lightbulb className="text-primary" />
           <span>Idea Capture</span>
         </CardTitle>
@@ -54,13 +54,13 @@ export function IdeaCaptureBoard() {
           />
           <Button onClick={addIdea} className="w-full">Add Idea</Button>
         </div>
-        <ScrollArea className="flex-grow h-40 rounded-md border bg-background">
+        <ScrollArea className="flex-grow h-40 rounded-lg border bg-background">
             <div className="p-2 space-y-2">
             {ideas.length > 0 ? (
                 ideas.map(idea => (
-                <div key={idea.id} className="group flex items-center justify-between p-2 bg-secondary/50 rounded-md animate-in fade-in-0 slide-in-from-top-2">
-                    <p className="text-sm text-secondary-foreground flex-1 pr-2">{idea.text}</p>
-                    <Button variant="ghost" size="icon" className="size-7 opacity-0 group-hover:opacity-100 shrink-0" onClick={() => removeIdea(idea.id)}>
+                <div key={idea.id} className="group flex items-center justify-between p-3 bg-muted/50 rounded-lg animate-in fade-in-0 slide-in-from-top-2">
+                    <p className="text-base text-secondary-foreground flex-1 pr-2">{idea.text}</p>
+                    <Button variant="ghost" size="icon" className="size-8 opacity-0 group-hover:opacity-100 shrink-0" onClick={() => removeIdea(idea.id)}>
                         <Trash2 className="size-4" />
                         <span className="sr-only">Delete idea</span>
                     </Button>

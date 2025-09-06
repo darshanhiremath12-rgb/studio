@@ -72,15 +72,15 @@ export function DeepWorkTimer() {
   const progress = (SESSIONS[session] - time) / SESSIONS[session] * 100;
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-2xl font-semibold tracking-wider">
           <Timer className="text-primary" />
           <span>Deep Work Timer</span>
         </CardTitle>
         <CardDescription>Focus with Pomodoro or custom sessions.</CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col items-center gap-6">
+      <CardContent className="flex flex-col items-center justify-center gap-6 h-full">
         <Tabs value={session} onValueChange={handleSessionChange} className="w-full">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="pomodoro">Pomodoro</TabsTrigger>
@@ -89,9 +89,9 @@ export function DeepWorkTimer() {
           </TabsList>
         </Tabs>
         
-        <div className="relative w-48 h-48 flex items-center justify-center">
+        <div className="relative w-48 h-48 md:w-56 md:h-56 flex items-center justify-center my-auto">
             <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100">
-                <circle className="text-secondary" strokeWidth="8" stroke="currentColor" fill="transparent" r="42" cx="50" cy="50" />
+                <circle className="text-muted" strokeWidth="8" stroke="currentColor" fill="transparent" r="42" cx="50" cy="50" />
                 <circle
                     className="text-primary"
                     strokeWidth="8"
@@ -106,23 +106,25 @@ export function DeepWorkTimer() {
                     style={{ transform: 'rotate(-90deg)', transformOrigin: '50% 50%', transition: 'stroke-dashoffset 0.5s linear' }}
                 />
             </svg>
-             <div className="text-5xl font-bold font-mono tracking-tighter text-foreground">
+             <div className="text-5xl md:text-6xl font-bold font-mono tracking-tighter text-foreground">
                 {formatTime(time)}
             </div>
         </div>
         
-        <div className="flex items-center gap-4">
-          <Button size="lg" onClick={() => setIsActive(!isActive)} className="w-32">
-            {isActive ? <Pause className="mr-2" /> : <Play className="mr-2" />}
-            {isActive ? 'Pause' : 'Start'}
+        <div className="flex items-center gap-4 w-full">
+          <Button size="lg" onClick={() => setIsActive(!isActive)} className="w-full">
+            <div className="flex items-center justify-center">
+                {isActive ? <Pause className="mr-2" /> : <Play className="mr-2" />}
+                <span>{isActive ? 'Pause' : 'Start'}</span>
+            </div>
           </Button>
-          <Button size="lg" variant="outline" onClick={resetTimer}>
+          <Button size="lg" variant="outline" onClick={resetTimer} className="px-4">
             <RefreshCw />
           </Button>
         </div>
 
         { (session === 'shortBreak' || session === 'longBreak') && (
-          <div className="w-full mt-4">
+          <div className="w-full">
             <SmartBreaks />
           </div>
         )}

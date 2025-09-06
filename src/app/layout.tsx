@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
-import { SidebarNav } from '@/components/layout/sidebar-nav';
 import { Toaster } from "@/components/ui/toaster";
+import { AppHeader } from '@/components/layout/app-header';
+import { MotivationalQuote } from '@/components/dashboard/motivational-quote';
 
 export const metadata: Metadata = {
   title: 'MuseFlow',
@@ -22,16 +22,11 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
-        <SidebarProvider>
-            <Sidebar collapsible="icon">
-              <SidebarNav />
-            </Sidebar>
-            <SidebarInset>
-                <div className="p-4 sm:p-6 lg:p-8 h-full">
-                    {children}
-                </div>
-            </SidebarInset>
-        </SidebarProvider>
+        <AppHeader />
+        <MotivationalQuote />
+        <main className="p-8">
+          {children}
+        </main>
         <Toaster />
       </body>
     </html>

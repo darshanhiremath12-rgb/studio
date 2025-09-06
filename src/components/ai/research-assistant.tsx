@@ -40,7 +40,7 @@ export function ResearchAssistant() {
   return (
     <Card className="flex flex-col h-full">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-2xl font-semibold tracking-wider">
           <FlaskConical className="text-primary" />
           <span>AI Research Assistant</span>
         </CardTitle>
@@ -76,7 +76,7 @@ export function ResearchAssistant() {
                 <Skeleton className="h-4 w-5/6" />
               </div>
             ) : (
-              <pre className="whitespace-pre-wrap text-sm text-foreground font-body">{result}</pre>
+              <pre className="whitespace-pre-wrap text-base leading-relaxed font-body">{result}</pre>
             )}
           </ScrollArea>
         )}

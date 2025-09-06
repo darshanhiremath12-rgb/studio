@@ -29,9 +29,9 @@ export function DistractionBlocker() {
   };
 
   return (
-    <Card className="flex flex-col">
+    <Card className="flex flex-col h-full">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-2xl font-semibold tracking-wider">
             {isBlocking ? <ShieldCheck className="text-green-500" /> : <ShieldOff className="text-primary" />}
           <span>Distraction Blocker</span>
         </CardTitle>
@@ -42,8 +42,8 @@ export function DistractionBlocker() {
             }
         </CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col flex-grow">
-        <div className="flex items-center justify-between p-4 border rounded-lg mb-6 bg-secondary/30">
+      <CardContent className="flex flex-col flex-grow gap-6">
+        <div className="flex items-center justify-between p-4 border rounded-lg bg-muted/30">
             <Label htmlFor="focus-mode-switch" className="font-medium text-base">
               {isBlocking ? 'Focus Mode Active' : 'Activate Focus Mode'}
             </Label>
@@ -75,7 +75,7 @@ export function DistractionBlocker() {
                 <div className="flex flex-wrap gap-2 flex-grow">
                 {sites.length > 0 ? (
                     sites.map(site => (
-                    <Badge key={site} variant="secondary" className="flex items-center gap-1.5 pr-1 text-base">
+                    <Badge key={site} variant="secondary" className="flex items-center gap-1.5 pr-1 text-base py-1 px-3">
                         {site}
                         <button onClick={() => removeSite(site)} className="rounded-full hover:bg-muted-foreground/20 p-0.5" aria-label={`Remove ${site}`}>
                         <X className="size-3" />
@@ -83,7 +83,7 @@ export function DistractionBlocker() {
                     </Badge>
                     ))
                 ) : (
-                    <div className="text-sm text-muted-foreground w-full text-center py-4 flex-grow flex items-center justify-center">
+                    <div className="text-sm text-muted-foreground w-full text-center py-4 flex-grow flex items-center justify-center rounded-lg bg-background/50">
                         <p>No sites on your blocklist.</p>
                     </div>
                 )}

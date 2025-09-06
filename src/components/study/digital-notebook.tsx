@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Notebook, Plus, Save } from 'lucide-react';
+import { Notebook, Plus } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
@@ -100,7 +100,7 @@ export function DigitalNotebook() {
         <Card className="w-1/3 flex flex-col">
             <CardHeader>
                 <CardTitle className="flex items-center justify-between">
-                    <span>Saved Notes</span>
+                    <span className="text-2xl font-semibold tracking-wider">Saved Notes</span>
                     <Button variant="ghost" size="icon" onClick={handleNewNote}>
                         <Plus className="size-5"/>
                         <span className="sr-only">New Note</span>
@@ -114,10 +114,10 @@ export function DigitalNotebook() {
                         notes.map(note => (
                             <button 
                                 key={note.id} 
-                                className={`w-full text-left p-3 rounded-md transition-colors ${activeNote?.id === note.id ? 'bg-secondary' : 'hover:bg-secondary/50'}`}
+                                className={`w-full text-left p-3 rounded-lg transition-colors ${activeNote?.id === note.id ? 'bg-muted' : 'hover:bg-muted/50'}`}
                                 onClick={() => setActiveNote(note)}
                             >
-                                <p className="font-semibold text-sm truncate">{note.content.split('\n')[0] || 'New Note'}</p>
+                                <p className="font-semibold text-base truncate">{note.content.split('\n')[0] || 'New Note'}</p>
                                 <p className="text-xs text-muted-foreground">{format(new Date(note.createdAt), 'MMMM d, yyyy')}</p>
                             </button>
                         ))
@@ -130,7 +130,7 @@ export function DigitalNotebook() {
         </Card>
         <Card className="flex-grow flex flex-col">
             <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2 text-2xl font-semibold tracking-wider">
                 <Notebook className="text-primary" />
                 <span>{activeNote ? `Editing Note from ${format(new Date(activeNote.createdAt), 'PP')}` : 'Digital Notebook'}</span>
                 </CardTitle>
