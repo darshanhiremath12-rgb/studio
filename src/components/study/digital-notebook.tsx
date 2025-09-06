@@ -1,18 +1,21 @@
+
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Notebook, Plus } from 'lucide-react';
+import { Notebook, Plus, Trash2, Edit } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
+import { Input } from '../ui/input';
 
 interface Note {
   id: number;
   createdAt: string;
+  title: string;
   content: string;
 }
 
@@ -22,16 +25,30 @@ export function DigitalNotebook() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [activeNote, setActiveNote] = useState<Note | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [editingNoteId, setEditingNoteId] = useState<number | null>(null);
+  const [editingTitle, setEditingTitle] = useState('');
   const { toast } = useToast();
+  const titleInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     try {
       const savedNotes = localStorage.getItem(LOCAL_STORAGE_KEY);
       if (savedNotes) {
         const parsedNotes: Note[] = JSON.parse(savedNotes);
-        setNotes(parsedNotes);
-        if (parsedNotes.length > 0) {
-            setActiveNote(parsedNotes[0]);
+        // data migration for users who have old notes structure
+        const migratedNotes = parsedNotes.map(note => {
+            if (typeof (note as any).title === 'undefined') {
+                return {
+                    ...note,
+                    title: note.content.split('\n')[0] || 'New Note'
+                }
+            }
+            return note;
+        });
+
+        setNotes(migratedNotes);
+        if (migratedNotes.length > 0) {
+            setActiveNote(migratedNotes[0]);
         }
       }
     } catch (error) {
@@ -54,15 +71,23 @@ export function DigitalNotebook() {
               description: "Could not save your notes to local storage.",
           });
       }
-    }, 1500);
+    }, 500);
 
     return () => clearTimeout(timer);
   }, [notes, isLoaded, toast]);
+  
+  useEffect(() => {
+      if (editingNoteId !== null && titleInputRef.current) {
+          titleInputRef.current.focus();
+          titleInputRef.current.select();
+      }
+  }, [editingNoteId])
 
   const handleNewNote = () => {
     const newNote: Note = {
       id: Date.now(),
       createdAt: new Date().toISOString(),
+      title: 'New Note',
       content: ''
     };
     setNotes([newNote, ...notes]);
@@ -77,6 +102,46 @@ export function DigitalNotebook() {
     
     setNotes(notes.map(n => n.id === activeNote.id ? updatedNote : n));
   };
+  
+  const handleSelectNote = (note: Note) => {
+    if (editingNoteId === note.id) return;
+    setActiveNote(note);
+  }
+
+  const handleDeleteNote = (idToDelete: number) => {
+      setNotes(prev => {
+          const newNotes = prev.filter(n => n.id !== idToDelete);
+          if (activeNote?.id === idToDelete) {
+              setActiveNote(newNotes.length > 0 ? newNotes[0] : null);
+          }
+          return newNotes;
+      });
+      toast({
+          title: "Note Deleted",
+          description: "Your note has been successfully deleted.",
+      })
+  }
+  
+  const handleStartEditingTitle = (note: Note) => {
+      setEditingNoteId(note.id);
+      setEditingTitle(note.title);
+  }
+  
+  const handleSaveTitle = (noteId: number) => {
+      if (!editingTitle.trim()) {
+          toast({
+              variant: "destructive",
+              title: "Invalid Title",
+              description: "Note title cannot be empty."
+          })
+          return;
+      }
+      setNotes(notes.map(n => n.id === noteId ? {...n, title: editingTitle} : n));
+      if (activeNote?.id === noteId) {
+          setActiveNote(prev => prev ? {...prev, title: editingTitle} : null);
+      }
+      setEditingNoteId(null);
+  }
   
   if (!isLoaded) {
       return (
@@ -112,14 +177,37 @@ export function DigitalNotebook() {
                     <div className="space-y-2 p-2">
                     {notes.length > 0 ? (
                         notes.map(note => (
-                            <button 
+                            <div
                                 key={note.id} 
-                                className={`w-full text-left p-3 rounded-lg transition-colors ${activeNote?.id === note.id ? 'bg-muted' : 'hover:bg-muted/50'}`}
-                                onClick={() => setActiveNote(note)}
+                                className={`group w-full text-left p-3 rounded-lg transition-colors flex justify-between items-center ${activeNote?.id === note.id ? 'bg-muted' : 'hover:bg-muted/50'}`}
                             >
-                                <p className="font-semibold text-base truncate">{note.content.split('\n')[0] || 'New Note'}</p>
-                                <p className="text-xs text-muted-foreground">{format(new Date(note.createdAt), 'MMMM d, yyyy')}</p>
-                            </button>
+                                {editingNoteId === note.id ? (
+                                    <Input 
+                                        ref={titleInputRef}
+                                        value={editingTitle}
+                                        onChange={e => setEditingTitle(e.target.value)}
+                                        onBlur={() => handleSaveTitle(note.id)}
+                                        onKeyDown={e => {
+                                            if (e.key === 'Enter') handleSaveTitle(note.id)
+                                            if (e.key === 'Escape') setEditingNoteId(null)
+                                        }}
+                                        className="h-8 flex-grow"
+                                    />
+                                ) : (
+                                    <button className="flex-grow text-left" onClick={() => handleSelectNote(note)}>
+                                        <p className="font-semibold text-base truncate">{note.title}</p>
+                                        <p className="text-xs text-muted-foreground">{format(new Date(note.createdAt), 'MMMM d, yyyy')}</p>
+                                    </button>
+                                )}
+                                <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <Button variant="ghost" size="icon" className="size-8" onClick={() => handleStartEditingTitle(note)}>
+                                        <Edit className="size-4" />
+                                    </Button>
+                                    <Button variant="ghost" size="icon" className="size-8 text-destructive hover:text-destructive" onClick={() => handleDeleteNote(note.id)}>
+                                        <Trash2 className="size-4" />
+                                    </Button>
+                                </div>
+                            </div>
                         ))
                     ) : (
                         <p className="text-sm text-muted-foreground text-center py-4">No notes yet.</p>
@@ -132,9 +220,9 @@ export function DigitalNotebook() {
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-2xl font-semibold tracking-wider">
                 <Notebook className="text-primary" />
-                <span>{activeNote ? `Editing Note from ${format(new Date(activeNote.createdAt), 'PP')}` : 'Digital Notebook'}</span>
+                <span>{activeNote ? `Editing: ${activeNote.title}` : 'Digital Notebook'}</span>
                 </CardTitle>
-                <CardDescription>Your private space for study notes. Saved automatically.</CardDescription>
+                <CardDescription>{activeNote ? `Created on ${format(new Date(activeNote.createdAt), 'PP')}. Saved automatically.` : 'Your private space for study notes.'}</CardDescription>
             </CardHeader>
             <CardContent className="flex-grow">
                 {activeNote ? (
@@ -158,3 +246,5 @@ export function DigitalNotebook() {
     </div>
   );
 }
+
+    
