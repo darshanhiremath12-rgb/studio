@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { BrainCircuit, LayoutDashboard, Book, User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
+import { Button } from '../ui/button';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -41,7 +42,10 @@ export function AppHeader() {
             );
           })}
         </nav>
-        <div className="flex flex-1 items-center justify-end">
+        <div className="flex flex-1 items-center justify-end gap-4">
+          <Link href="/login">
+            <Button variant="outline" size="sm">Login</Button>
+          </Link>
           <Avatar className="h-12 w-12">
             <AvatarImage src="https://picsum.photos/100" data-ai-hint="avatar" />
             <AvatarFallback>
