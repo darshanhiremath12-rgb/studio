@@ -17,13 +17,13 @@ export default function DashboardPage() {
               <ScriptwritingCoPilot />
           </div>
           <div className="flex flex-col gap-8 min-h-[400px]">
-              <DeepWorkTimer />
+              <TodoList />
           </div>
           <div className="min-h-[400px]">
                <IdeaCaptureBoard />
           </div>
           <div className="flex flex-col gap-8 min-h-[400px]">
-              <TodoList />
+            <DeepWorkTimer />
           </div>
           <div className="lg:col-span-1 min-h-[400px]">
               <ResearchAssistant />
