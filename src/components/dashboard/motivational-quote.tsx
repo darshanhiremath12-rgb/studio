@@ -23,13 +23,13 @@ export function MotivationalQuote() {
 
   if (!dailyQuote.quote) {
     // Render a placeholder or null on the server and initial client render
-    return <div className="h-10 animate-pulse bg-muted/50 rounded-lg" />;
+    return <div className="h-10 animate-pulse bg-muted rounded-lg" />;
   }
 
   return (
-    <div className="p-4 rounded-lg bg-muted/50">
-      <p className="text-sm font-semibold text-foreground">Motivational Quote</p>
-      <p className="text-xs text-muted-foreground mt-1 italic">“{dailyQuote.quote}”</p>
+    <div className="p-4 rounded-lg bg-secondary">
+      <p className="text-sm font-semibold text-foreground">“{dailyQuote.quote}”</p>
+      <p className="text-xs text-muted-foreground mt-1 text-right">— {dailyQuote.author}</p>
     </div>
   );
 }
