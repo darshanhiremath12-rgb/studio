@@ -1,0 +1,114 @@
+"use client";
+
+import { useState, useEffect, useCallback } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Play, Pause, RefreshCw, Timer } from 'lucide-react';
+import { SmartBreaks } from './smart-breaks';
+import { useToast } from '@/hooks/use-toast';
+
+const SESSIONS = {
+  pomodoro: 25 * 60,
+  shortBreak: 5 * 60,
+  longBreak: 15 * 60,
+};
+
+type SessionType = keyof typeof SESSIONS;
+
+export function DeepWorkTimer() {
+  const [session, setSession] = useState<SessionType>('pomodoro');
+  const [time, setTime] = useState(SESSIONS[session]);
+  const [isActive, setIsActive] = useState(false);
+  const [pomodorosCompleted, setPomodorosCompleted] = useState(0);
+  const { toast } = useToast();
+
+  const handleSessionChange = useCallback((value: string) => {
+    const newSession = value as SessionType;
+    setSession(newSession);
+    setTime(SESSIONS[newSession]);
+    setIsActive(false);
+  }, []);
+  
+  const resetTimer = useCallback(() => {
+    setIsActive(false);
+    setTime(SESSIONS[session]);
+  }, [session]);
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout | null = null;
+    if (isActive && time > 0) {
+      interval = setInterval(() => {
+        setTime((prevTime) => prevTime - 1);
+      }, 1000);
+    } else if (isActive && time === 0) {
+      setIsActive(false);
+
+      if (session === 'pomodoro') {
+        const newPomodoros = pomodorosCompleted + 1;
+        setPomodorosCompleted(newPomodoros);
+        toast({ title: "Session Complete!", description: "Time for a well-deserved break." });
+        if (newPomodoros % 4 === 0) {
+          handleSessionChange('longBreak');
+        } else {
+          handleSessionChange('shortBreak');
+        }
+      } else {
+        toast({ title: "Break's Over!", description: "Let's get back to it." });
+        handleSessionChange('pomodoro');
+      }
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isActive, time, session, pomodorosCompleted, handleSessionChange, toast]);
+
+  const formatTime = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Timer className="text-primary" />
+          <span>Deep Work Timer</span>
+        </CardTitle>
+        <CardDescription>Focus with Pomodoro or custom sessions.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col items-center gap-6">
+        <Tabs value={session} onValueChange={handleSessionChange} className="w-full">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="pomodoro">Pomodoro</TabsTrigger>
+            <TabsTrigger value="shortBreak">Short Break</TabsTrigger>
+            <TabsTrigger value="longBreak">Long Break</TabsTrigger>
+          </TabsList>
+        </Tabs>
+
+        <div className="text-7xl font-bold font-mono tracking-tighter text-foreground">
+          {formatTime(time)}
+        </div>
+        
+        <div className="flex items-center gap-4">
+          <Button size="lg" onClick={() => setIsActive(!isActive)} className="w-32">
+            {isActive ? <Pause className="mr-2" /> : <Play className="mr-2" />}
+            {isActive ? 'Pause' : 'Start'}
+          </Button>
+          <Button size="lg" variant="outline" onClick={resetTimer}>
+            <RefreshCw />
+          </Button>
+        </div>
+
+        { (session === 'shortBreak' || session === 'longBreak') && (
+          <div className="w-full mt-4">
+            <SmartBreaks />
+          </div>
+        )}
+
+        <p className="text-sm text-muted-foreground">Pomodoros completed: {pomodorosCompleted}</p>
+      </CardContent>
+    </Card>
+  );
+}
