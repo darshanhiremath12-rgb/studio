@@ -14,18 +14,22 @@ export function MotivationalQuote() {
   const [dailyQuote, setDailyQuote] = useState({ quote: "", author: "" });
 
   useEffect(() => {
+    // This effect runs only on the client, after hydration
     const today = new Date();
+    // Simple logic to get a "daily" quote based on the day of the year
     const dayOfYear = Math.floor((today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) / 1000 / 60 / 60 / 24);
     setDailyQuote(quotes[dayOfYear % quotes.length]);
   }, []);
 
   if (!dailyQuote.quote) {
-    return null;
+    // Render a placeholder or null on the server and initial client render
+    return <div className="h-10 animate-pulse bg-muted/50 rounded-lg" />;
   }
 
   return (
-    <div className="h-10 flex items-center justify-center bg-gradient-to-r from-background to-secondary text-center">
-      <p className="text-sm italic text-foreground/90">“{dailyQuote.quote}” - <span className="font-semibold">{dailyQuote.author}</span></p>
+    <div className="p-4 rounded-lg bg-muted/50">
+      <p className="text-sm font-semibold text-foreground">Motivational Quote</p>
+      <p className="text-xs text-muted-foreground mt-1 italic">“{dailyQuote.quote}”</p>
     </div>
   );
 }

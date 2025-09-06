@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
 import { ThemeToggle } from './theme-toggle';
+import { MotivationalQuote } from '../dashboard/motivational-quote';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -46,10 +47,7 @@ export function AppSidebar() {
         </nav>
 
         <div className="px-4 py-6 mt-auto space-y-4">
-             <div className="p-4 rounded-lg bg-muted">
-                <p className="text-sm font-semibold">Motivational Quote</p>
-                <p className="text-xs text-muted-foreground mt-1 italic">"The secret of getting ahead is getting started."</p>
-             </div>
+             <MotivationalQuote />
 
             <div className="border-t border-border pt-4">
                 <div className="flex items-center gap-4">
