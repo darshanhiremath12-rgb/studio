@@ -4,74 +4,53 @@
 
 @layer base {
   :root {
-    /* Color Palette - Light Mode */
-    --background: 0 0% 100%; /* #ffffff - white */
-    --foreground: 224 71.4% 4.1%; /* #09090b - near black */
-
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-
-    --primary: 217 91% 60%; /* #2563eb - blue-600 */
-    --primary-foreground: 0 0% 98%; /* #fafafa - gray-50 */
-
-    --secondary: 220 13% 96%; /* #f4f4f5 - gray-100 */
-    --secondary-foreground: 224 71.4% 4.1%;
-
-    --muted: 220 13% 96%;
-    --muted-foreground: 220 8.9% 43.1%; /* #6b7280 - gray-500 */
-
-    --accent: 220 13% 96%;
-    --accent-foreground: 224 71.4% 4.1%;
-
-    --destructive: 0 84.2% 60.2%; /* #ef4444 - red-500 */
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 220 13% 91%; /* #e4e4e7 - gray-200 */
-    --input: 220 13% 91%;
-    --ring: 217 91% 60%;
-
-    --radius: 0.5rem; /* 8px */
-
-    /* Chart Colors */
-    --chart-1: 217 91% 60%;
-    --chart-2: 159 64% 46%;
-    --chart-3: 45 93% 55%;
-    --chart-4: 355 78% 56%;
-    --chart-5: 336 82% 57%;
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 346.8 77.2% 49.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+    --radius: 1rem;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
   }
 
   .dark {
-    /* Color Palette - Dark Mode */
-    --background: 222 84% 4.9%; /* #020817 - near black */
-    --foreground: 210 20% 98%; /* #fafafa - almost white */
-
-    --card: 222 47% 11%; /* #111827 - gray-900 */
-    --card-foreground: 210 20% 98%;
-
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
     --popover: 222 84% 4.9%;
-    --popover-foreground: 210 20% 98%;
-
-    --primary: 217 91% 60%; /* #2563eb - blue-600 */
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 215 28% 17%; /* #202737 - darker slate */
-    --secondary-foreground: 210 20% 98%;
-
-    --muted: 215 28% 17%;
-    --muted-foreground: 215 20.2% 65.1%; /* #94a3b8 - slate-400 */
-
-    --accent: 215 28% 17%;
-    --accent-foreground: 210 20% 98%;
-
-    --destructive: 0 62.8% 30.6%; /* #991b1b - dark red */
-    --destructive-foreground: 210 20% 98%;
-
-    --border: 215 28% 17%;
-    --input: 215 28% 17%;
-    --ring: 217 91% 60%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 346.8 77.2% 49.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
   }
 }
 
@@ -100,4 +79,20 @@
 @keyframes loading {
   from { background-position: 200% 0; }
   to { background-position: -200% 0; }
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect fill="%23030712" width="800" height="800"/><g fill-opacity="0.4"><circle fill="%23030712" cx="400" cy="400" r="600"/><circle fill="%231e293b" cx="400" cy="400" r="500"/><circle fill="%230f172a" cx="400" cy="400" r="300"/><circle fill="%231e293b" cx="400" cy="400" r="200"/><circle fill="%23334155" cx="400" cy="400" r="100"/></g></svg>');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.1;
+  z-index: -1;
+  pointer-events: none;
 }
