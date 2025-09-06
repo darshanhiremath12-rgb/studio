@@ -96,8 +96,8 @@ export function DigitalNotebook() {
   }
 
   return (
-    <div className="flex h-full gap-6">
-        <Card className="w-1/3 flex flex-col">
+    <div className="flex flex-col h-full gap-6">
+        <Card className="flex flex-col">
             <CardHeader>
                 <CardTitle className="flex items-center justify-between">
                     <span className="text-2xl font-semibold tracking-wider">Saved Notes</span>
@@ -108,7 +108,7 @@ export function DigitalNotebook() {
                 </CardTitle>
             </CardHeader>
             <CardContent className="flex-grow p-2">
-                <ScrollArea className="h-full">
+                <ScrollArea className="h-48">
                     <div className="space-y-2 p-2">
                     {notes.length > 0 ? (
                         notes.map(note => (
