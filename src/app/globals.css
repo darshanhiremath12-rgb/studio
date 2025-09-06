@@ -4,13 +4,13 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98% / 0.8;
+    --background: 240 10% 97%;
     --foreground: 224 71.4% 4.1%;
-    --card: 210 20% 98% / 0.7;
+    --card: 240 10% 99% / 0.6;
     --card-foreground: 224 71.4% 4.1%;
     --popover: 0 0% 100%;
     --popover-foreground: 224 71.4% 4.1%;
-    --primary: 346.8 77.2% 49.8%;
+    --primary: 262.1 83.3% 57.8%;
     --primary-foreground: 355.7 100% 97.3%;
     --secondary: 220 14.3% 95.9%;
     --secondary-foreground: 220.9 39.3% 11%;
@@ -20,7 +20,7 @@
     --accent-foreground: 220.9 39.3% 11%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 13% 91%;
+    --border: 220 13% 81%;
     --input: 220 13% 91%;
     --ring: 224 71.4% 4.1%;
     --radius: 1rem;
@@ -32,13 +32,13 @@
   }
 
   .dark {
-    --background: 222 84% 4.9% / 0.8;
+    --background: 222 84% 4.9%;
     --foreground: 210 40% 98%;
     --card: 222 47% 11% / 0.5;
     --card-foreground: 210 40% 98%;
     --popover: 222 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 346.8 77.2% 49.8%;
+    --primary: 262.1 83.3% 57.8%;
     --primary-foreground: 210 40% 98%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
@@ -76,23 +76,107 @@
   }
 }
 
-@keyframes loading {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
 }
 
-body::before {
-  content: '';
+@keyframes bubble-float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+    border-radius: 20%;
+  }
+  20% {
+    transform: translateY(-20vh) rotate(45deg);
+    opacity: 0.8;
+  }
+  40% {
+    transform: translateY(-40vh) rotate(90deg);
+    opacity: 0.6;
+  }
+  60% {
+    transform: translateY(-60vh) rotate(135deg);
+    opacity: 0.4;
+  }
+  80% {
+    transform: translateY(-80vh) rotate(180deg);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(225deg);
+    opacity: 0;
+  }
+}
+
+.bubble-background {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect fill="%23030712" width="800" height="800"/><g fill-opacity="0.4"><circle fill="%23030712" cx="400" cy="400" r="600"/><circle fill="%231e293b" cx="400" cy="400" r="500"/><circle fill="%230f172a" cx="400" cy="400" r="300"/><circle fill="%231e293b" cx="400" cy="400" r="200"/><circle fill="%23334155" cx="400" cy="400" r="100"/></g></svg>');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0.1;
   z-index: -1;
-  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(320deg, hsl(230 40% 10%), hsl(280 50% 15%), hsl(340 60% 20%));
 }
+
+.dark .bubble-background {
+    background: linear-gradient(320deg, hsl(230 40% 10%), hsl(280 50% 15%), hsl(340 60% 20%));
+}
+
+:root .bubble-background {
+    background: linear-gradient(320deg, hsl(200 80% 90%), hsl(240 80% 95%), hsl(300 80% 90%));
+}
+
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  background-color: hsla(var(--primary), 0.3);
+  border-radius: 50%;
+  animation: bubble-float 20s infinite;
+}
+
+.bubble:nth-child(1) {
+  width: 80px;
+  height: 80px;
+  left: 10%;
+  animation-duration: 15s;
+  animation-delay: 2s;
+}
+.bubble:nth-child(2) {
+  width: 100px;
+  height: 100px;
+  left: 20%;
+  animation-duration: 12s;
+  animation-delay: 5s;
+}
+.bubble:nth-child(3) {
+  width: 50px;
+  height: 50px;
+  left: 35%;
+  animation-duration: 18s;
+  animation-delay: 0s;
+}
+.bubble:nth-child(4) {
+  width: 120px;
+  height: 120px;
+  left: 50%;
+  animation-duration: 10s;
+  animation-delay: 7s;
+}
+.bubble:nth-child(5) {
+  width: 70px;
+  height: 70px;
+  left: 65%;
+  animation-duration: 16s;
+  animation-delay: 3s;
+}
+.bubble:nth-child(6) {
+  width: 90px;
+  height: 90px;
+  left: 80%;
+  animation-duration: 13s;
+  animation-delay: 1s;
+}
+
