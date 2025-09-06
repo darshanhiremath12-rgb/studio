@@ -18,7 +18,7 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-72 flex flex-col bg-card/70 border-r border-border/50 backdrop-blur-xl">
+    <aside className="fixed left-0 top-0 h-full w-72 flex flex-col bg-card border-r border-border/50">
         <div className="flex items-center gap-3 p-6 border-b border-border h-24">
             <Link href="/" className="flex items-center space-x-3">
               <BrainCircuit className="h-8 w-8 text-primary" />
