@@ -6,6 +6,7 @@ import { BrainCircuit, LayoutDashboard, Book, User, Settings, LogOut } from 'luc
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
+import { ThemeToggle } from './theme-toggle';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -16,7 +17,7 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-72 flex flex-col bg-gradient-to-b from-muted to-background border-r border-border backdrop-blur-2xl">
+    <aside className="fixed left-0 top-0 h-full w-72 flex flex-col bg-card border-r border-border">
         <div className="flex items-center gap-3 p-6 border-b border-border h-24">
             <Link href="/" className="flex items-center space-x-3">
               <BrainCircuit className="h-8 w-8 text-primary" />
@@ -62,6 +63,7 @@ export function AppSidebar() {
                         <p className="font-semibold text-sm">Jane Doe</p>
                         <p className="text-xs text-muted-foreground">janedoe@example.com</p>
                     </div>
+                    <ThemeToggle />
                     <Link href="/login">
                         <Button variant="ghost" size="icon">
                             <LogOut className="size-5" />
