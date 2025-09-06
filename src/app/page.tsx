@@ -4,6 +4,7 @@ import { DeepWorkTimer } from '@/components/productivity/deep-work-timer';
 import { DistractionBlocker } from '@/components/productivity/distraction-blocker';
 import { IdeaCaptureBoard } from '@/components/content/idea-capture-board';
 import { MotivationalQuote } from '@/components/dashboard/motivational-quote';
+import { TodoList } from '@/components/dashboard/todo-list';
 
 export default function DashboardPage() {
   return (
@@ -19,7 +20,10 @@ export default function DashboardPage() {
         <div className="xl:col-span-2">
             <ScriptwritingCoPilot />
         </div>
-        <DeepWorkTimer />
+        <div className="flex flex-col gap-6">
+            <DeepWorkTimer />
+            <TodoList />
+        </div>
         <IdeaCaptureBoard />
         <div className="xl:col-span-2">
             <ResearchAssistant />
