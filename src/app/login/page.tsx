@@ -7,10 +7,10 @@ import Link from 'next/link';
 
 export default function LoginPage() {
   return (
-    <div className="flex items-center justify-center min-h-[calc(100vh-220px)]">
+    <div className="flex items-center justify-center min-h-screen bg-background">
       <Card className="w-full max-w-md mx-auto">
-        <CardHeader className="text-center">
-          <CardTitle>Welcome Back</CardTitle>
+        <CardHeader className="text-center space-y-2">
+          <CardTitle className="text-3xl">Welcome Back</CardTitle>
           <CardDescription>Enter your credentials to access your account.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -29,13 +29,16 @@ export default function LoginPage() {
                 <Input id="password" type="password" placeholder="••••••••" required className="pl-12" />
               </div>
             </div>
-            <Button type="submit" className="w-full">
+             <Button type="submit" size="lg" className="w-full">
               Login
+            </Button>
+            <Button variant="outline" size="lg" className="w-full">
+                Sign in with Google
             </Button>
           </form>
           <div className="mt-6 text-center">
             <p className="text-sm text-muted-foreground">
-              Don't have an account? <Link href="#" className="text-primary hover:underline">Sign Up</Link>
+              Don't have an account? <Link href="#" className="text-primary font-semibold hover:underline">Sign Up</Link>
             </p>
           </div>
         </CardContent>

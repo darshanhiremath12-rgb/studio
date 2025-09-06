@@ -8,10 +8,17 @@ export default {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
     extend: {
       fontFamily: {
-        body: ['Inter', '-apple-system', 'sans-serif'],
-        headline: ['Inter', '-apple-system', 'sans-serif'],
+        body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'system-ui', 'sans-serif'],
+        headline: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'system-ui', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -56,11 +63,11 @@ export default {
         },
       },
       borderRadius: {
-        '2xl': 'calc(var(--radius) + 4px)',
-        xl: 'var(--radius)',
-        lg: 'calc(var(--radius) - 4px)',
-        md: 'calc(var(--radius) - 8px)',
-        sm: 'calc(var(--radius) - 10px)',
+        '2xl': `calc(var(--radius) + 4px)`,
+        xl: `calc(var(--radius) + 2px)`,
+        lg: `var(--radius)`,
+        md: `calc(var(--radius) - 2px)`,
+        sm: `calc(var(--radius) - 4px)`,
       },
       keyframes: {
         'accordion-down': {
@@ -83,6 +90,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'loading': 'loading 1.5s infinite',
       },
     },
   },
