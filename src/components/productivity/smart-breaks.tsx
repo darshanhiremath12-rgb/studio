@@ -32,7 +32,7 @@ export function SmartBreaks() {
   }
 
   return (
-    <div className="p-4 bg-secondary/50 rounded-lg text-center">
+    <div className="p-4 bg-secondary rounded-lg text-center">
       <p className="font-semibold text-secondary-foreground flex items-center justify-center gap-2">
         <Lightbulb className="text-primary"/>
         Smart Break Idea

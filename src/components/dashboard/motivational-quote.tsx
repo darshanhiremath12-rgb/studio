@@ -24,8 +24,8 @@ export function MotivationalQuote() {
   }
 
   return (
-    <div className="text-center p-6 border border-dashed border-border rounded-lg bg-card shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
-      <p className="text-lg italic text-foreground">“{dailyQuote.quote}”</p>
+    <div className="text-center p-6 rounded-lg bg-secondary">
+      <p className="text-lg italic text-foreground/90">“{dailyQuote.quote}”</p>
       <p className="text-right text-sm text-muted-foreground mt-2">- {dailyQuote.author}</p>
     </div>
   );

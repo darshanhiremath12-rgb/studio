@@ -69,6 +69,8 @@ export function DeepWorkTimer() {
     return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
+  const progress = (SESSIONS[session] - time) / SESSIONS[session] * 100;
+
   return (
     <Card>
       <CardHeader>
@@ -86,9 +88,27 @@ export function DeepWorkTimer() {
             <TabsTrigger value="longBreak">Long Break</TabsTrigger>
           </TabsList>
         </Tabs>
-
-        <div className="text-7xl font-bold font-mono tracking-tighter text-foreground">
-          {formatTime(time)}
+        
+        <div className="relative w-48 h-48 flex items-center justify-center">
+            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100">
+                <circle className="text-secondary" strokeWidth="8" stroke="currentColor" fill="transparent" r="42" cx="50" cy="50" />
+                <circle
+                    className="text-primary"
+                    strokeWidth="8"
+                    strokeDasharray={2 * Math.PI * 42}
+                    strokeDashoffset={2 * Math.PI * 42 * (1 - progress / 100)}
+                    strokeLinecap="round"
+                    stroke="currentColor"
+                    fill="transparent"
+                    r="42"
+                    cx="50"
+                    cy="50"
+                    style={{ transform: 'rotate(-90deg)', transformOrigin: '50% 50%', transition: 'stroke-dashoffset 0.5s linear' }}
+                />
+            </svg>
+             <div className="text-5xl font-bold font-mono tracking-tighter text-foreground">
+                {formatTime(time)}
+            </div>
         </div>
         
         <div className="flex items-center gap-4">

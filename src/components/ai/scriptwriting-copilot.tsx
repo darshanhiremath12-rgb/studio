@@ -38,7 +38,8 @@ export function ScriptwritingCoPilot() {
   };
 
   return (
-    <Card className="flex flex-col h-full">
+    <Card className="flex flex-col h-full bg-gradient-to-br from-card to-secondary/20 p-[1px]">
+        <div className='bg-card rounded-xl h-full flex flex-col'>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Wand2 className="text-primary" />
@@ -65,7 +66,7 @@ export function ScriptwritingCoPilot() {
         </form>
         
         {(isLoading || result) && (
-          <ScrollArea className="flex-grow h-64 mt-4 rounded-md border p-4 bg-background">
+          <ScrollArea className="flex-grow h-64 mt-4 rounded-md border p-4 bg-background/50">
             {isLoading ? (
               <div className="space-y-3">
                 <Skeleton className="h-5 w-2/5" />
@@ -82,6 +83,7 @@ export function ScriptwritingCoPilot() {
           </ScrollArea>
         )}
       </CardContent>
+      </div>
     </Card>
   );
 }

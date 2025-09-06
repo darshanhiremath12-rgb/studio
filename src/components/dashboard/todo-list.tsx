@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -77,7 +76,7 @@ export function TodoList() {
           />
           <Button type="submit">Add</Button>
         </form>
-        <ScrollArea className="flex-grow h-40 rounded-md border bg-background">
+        <ScrollArea className="flex-grow h-40 rounded-md border bg-background/50">
           <div className="p-2 space-y-2">
             <AnimatePresence>
               {todos.length > 0 ? (
