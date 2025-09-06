@@ -16,9 +16,6 @@ export default function DashboardPage() {
           <div className="lg:col-span-2 min-h-[400px]">
               <ScriptwritingCoPilot />
           </div>
-          <div className="flex flex-col gap-8 min-h-[400px]">
-              <TodoList />
-          </div>
           <div className="min-h-[400px]">
                <IdeaCaptureBoard />
           </div>
@@ -27,6 +24,9 @@ export default function DashboardPage() {
           </div>
           <div className="lg:col-span-1 min-h-[400px]">
               <ResearchAssistant />
+          </div>
+          <div className="flex flex-col gap-8 min-h-[400px]">
+              <TodoList />
           </div>
           <div className="min-h-[400px]">
               <DistractionBlocker />
