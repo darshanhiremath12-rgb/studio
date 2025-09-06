@@ -36,8 +36,7 @@ export function SmartBreaks() {
       <p className="font-semibold text-secondary-foreground flex items-center justify-center gap-2">
         <Lightbulb className="text-primary"/>
         Smart Break Idea
-      </p>
-      <p className="text-muted-foreground mt-1 text-sm">{suggestion}</p>
+      </p>      <p className="text-muted-foreground mt-1 text-sm">{suggestion}</p>
     </div>
   );
 }
