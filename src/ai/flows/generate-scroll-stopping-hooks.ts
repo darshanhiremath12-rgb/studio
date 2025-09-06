@@ -51,7 +51,7 @@ const hookMatrixPrompt = ai.definePrompt({
   - Storytelling Hooks
   - Prediction Hooks
 
-  Each hook should be designed to grab attention and entice viewers to engage with the content.  The output MUST be a single string.
+  Each hook should be designed to grab attention and entice viewers to engage with the content. Present each hook as a bullet point under its category. The output MUST be a single string.
 `,
 });
 

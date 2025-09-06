@@ -34,7 +34,7 @@ const prompt = ai.definePrompt({
 
   Question: {{{query}}}
 
-  Provide a detailed summary with links to sources from the web.
+  Provide a detailed summary with links to sources from the web. Format the summary using bullet points for clarity.
   `,
 });
 
