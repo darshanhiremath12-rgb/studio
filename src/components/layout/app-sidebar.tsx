@@ -18,7 +18,7 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-72 flex flex-col bg-card border-r border-border">
+    <aside className="fixed left-0 top-0 h-full w-72 flex flex-col bg-card/70 border-r border-border/50 backdrop-blur-xl">
         <div className="flex items-center gap-3 p-6 border-b border-border h-24">
             <Link href="/" className="flex items-center space-x-3">
               <BrainCircuit className="h-8 w-8 text-primary" />
@@ -36,7 +36,7 @@ export function AppSidebar() {
                     href={item.href}
                     className={cn(
                     'flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium transition-all duration-200',
-                    isActive ? 'bg-primary/10 text-primary' : 'text-foreground/70 hover:bg-accent hover:text-foreground'
+                    isActive ? 'bg-primary/10 text-primary' : 'text-foreground/70 hover:bg-accent/50 hover:text-foreground'
                     )}
                 >
                     <item.icon className="h-5 w-5" />

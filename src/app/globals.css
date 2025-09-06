@@ -7,28 +7,28 @@
     /* Color Palette - Light Mode */
     --background: 220 20% 99%; /* #fafbfb - almost white */
     --foreground: 224 71.4% 4.1%; /* #09090b - near black */
-    
-    --card: 0 0% 100%;
+
+    --card: 220 20% 99%; /* Semi-transparent white */
     --card-foreground: 224 71.4% 4.1%;
-    
+
     --popover: 0 0% 100%;
     --popover-foreground: 224 71.4% 4.1%;
-    
+
     --primary: 336 82% 57%; /* #ec4899 - pink-500 */
     --primary-foreground: 355.7 100% 97.3%; /* #fff1f2 - pink-50 */
 
     --secondary: 220 13% 91%; /* #e4e4e7 - gray-200 */
     --secondary-foreground: 224 71.4% 4.1%;
-    
+
     --muted: 220 14.3% 95.9%; /* #f4f4f5 - gray-100 */
     --muted-foreground: 220 8.9% 43.1%; /* #6b7280 - gray-500 */
 
     --accent: 220 14.3% 95.9%;
     --accent-foreground: 224 71.4% 4.1%;
-    
+
     --destructive: 0 84.2% 60.2%; /* #ef4444 - red-500 */
     --destructive-foreground: 0 0% 98%; /* #fafafa - gray-50 */
-    
+
     --border: 220 13% 91%;
     --input: 220 13% 86%; /* #d9d9de - slightly darker gray */
     --ring: 336 71% 51%; /* #db2777 - pink-600 */
@@ -47,28 +47,28 @@
     /* Color Palette - Dark Mode */
     --background: 222 84% 5%; /* #030712 - gray-950 */
     --foreground: 210 20% 98%; /* #f9fafb - gray-50 */
-    
-    --card: 222 47% 11%; /* #111827 - gray-900 */
+
+    --card: 222 47% 11%; /* Semi-transparent dark gray */
     --card-foreground: 215 28% 93%; /* #e5e7eb - gray-200 */
-    
+
     --popover: 222 47% 11%;
     --popover-foreground: 215 28% 93%;
-    
+
     --primary: 336 82% 57%; /* #ec4899 - pink-500 */
     --primary-foreground: 210 20% 98%; /* #fdf2f8 - pink-50 */
-    
+
     --secondary: 222 39% 23%; /* #2a374a */
     --secondary-foreground: 215 28% 93%;
-    
+
     --muted: 222 40% 15%; /* #1f2937 - gray-800 */
     --muted-foreground: 220 14% 65%; /* #9ca3af - gray-400 */
-    
+
     --accent: 222 40% 18%; /* #242f3f */
     --accent-foreground: 210 20% 98%;
-    
+
     --destructive: 355 78% 56%; /* #ef4444 - error */
     --destructive-foreground: 210 20% 98%;
-    
+
     --border: 222 24% 24%; /* rgba(255, 255, 255, 0.08) */
     --input: 222 40% 15%; /* #1f2937 - gray-800 */
     --ring: 336 71% 51%; /* #db2777 - pink-600 */
@@ -82,6 +82,8 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background-image: linear-gradient(to bottom right, hsl(var(--background)), hsl(var(--muted))), url('https://www.transparenttextures.com/patterns/gplay.png');
+    background-blend-mode: multiply;
   }
   h1 {
     @apply text-3xl font-bold tracking-tight;
