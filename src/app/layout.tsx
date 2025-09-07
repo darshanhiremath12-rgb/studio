@@ -28,18 +28,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="bubble-background">
-            <div className="bubble"></div>
-            <div className="bubble"></div>
-            <div className="bubble"></div>
-            <div className="bubble"></div>
-            <div className="bubble"></div>
-            <div className="bubble"></div>
-          </div>
           <div className="flex min-h-screen">
             <AppSidebar />
-            <main className="flex-1 pl-72">
-              <div className="p-8">
+            <main className="flex-1 lg:pl-72">
+              <div className="p-4 sm:p-6 lg:p-8">
                 {children}
               </div>
             </main>
