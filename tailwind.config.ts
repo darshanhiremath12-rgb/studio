@@ -84,15 +84,16 @@ export default {
             height: '0',
           },
         },
-        'loading': {
-            '0%': { backgroundPosition: '200% 0' },
-            '100%': { backgroundPosition: '-200% 0' },
-        }
+        'bubble-rise': {
+          '0%': { transform: 'translateY(0) scale(1)', opacity: '1' },
+          '90%': { opacity: '1'},
+          '100%': { transform: 'translateY(-100vh) scale(1.5)', opacity: '0' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'loading': 'loading 1.5s infinite',
+        'bubble-rise': 'bubble-rise 25s infinite',
       },
     },
   },
