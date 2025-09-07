@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { ThemeProvider } from '@/components/layout/theme-provider';
+import { AppHeader } from '@/components/layout/app-header';
 
 export const metadata: Metadata = {
   title: 'MuseFlow',
@@ -35,11 +36,14 @@ export default function RootLayout({
           </div>
           <div className="flex min-h-screen">
             <AppSidebar />
-            <main className="flex-1 lg:pl-72">
-              <div className="p-4 sm:p-6 lg:p-8">
-                {children}
-              </div>
-            </main>
+            <div className="flex flex-col flex-1 lg:pl-72">
+              <AppHeader />
+              <main className="flex-1">
+                <div className="p-4 sm:p-6 lg:p-8">
+                  {children}
+                </div>
+              </main>
+            </div>
           </div>
           <Toaster />
         </ThemeProvider>
