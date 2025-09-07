@@ -95,12 +95,10 @@
 /* Cinematic Animated Background */
 .dark body {
   background-color: #000;
-  overflow: hidden;
 }
 
 .light body {
   background-color: #f0f2f5;
-  overflow: hidden;
 }
 
 
